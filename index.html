@@ -1,0 +1,805 @@
+<!DOCTYPE html>
+<html lang="ht">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#0d3834">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Éco Air">
+<link rel="manifest" href="./manifest.json">
+<link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
+<title>Éco Air Ayiti — Kalite Lè</title>
+<link rel="icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGAAAABgCAIAAABt+uBvAAAPBklEQVR4nO2aeXRV1bnAv73POXeeM9wkZCCEIEFAQctUMBKouLQPxyr63qJrgYo++qxPKeqzVleflad99aktWqcq2mVRnwM2GGUQtIBMRsCEkJCRzCG583SGvb/3x02UWvWsrtyLXW+d31/3nrPv2Wf/7re/8+19L0FEMPhm6Hd9A//oGIJ0MATpYAjSwRCkgyFIB0OQDoYgHQxBOhiCdDAE6WAI0sEQpIMhSAdDkA6GIB0MQToYgnQwBOlgCNLBEKSDIUgHQ5AOhiAdDEE6iN9t9wjAEQgBMvYWEejY238EyHf40zNHoN9g4iunEBAA4UuTZ4/vRhDC6ED7kuxQlLcrNIHAERwUJlvIQjd4pdG5z5ETAuSMVIDAyVnMDN+BoHR/BOClU8ndMeqwii5RMAmAACkGwzLnCNf5cJmPIqBAKACoLCbzsIlaTELO2DXOUiid7RyUzjJA4KET4c9leq7PKhEAwglQGcECfJIF+lT6aD9zCtpCj9Qebtrd+2xIqXeaUoUOUuYsK7Gv9pguOWuOzl4EISAiMESJ0o0nA3UBZXaeSwMqUopEQELKzHSBk9spDTN+NMZW+KXdHds3fn7/rPwpl5Xd4LPkAYlH1B0J/uYk19oi69qzM9fOxmRGQI6cAKGESJR2RuV3eocrHSShyBrTAFmZic+0wRU+sFGQOXgoX+mXGnqa79i2YemEFXfN+l1E7m8K/ymi1Ve4biq1PXss+PxQ6kMCFIFn++azPsUQkAAhhARTyebgaZljbW/cQlQBzcjRKdGr8ywukZopBFSuIBWAR5BwgF9ue7vMMuOmGbfcs/uWIXX3rMKKH5Tc/cnQg9M9tzpgzWeBF5cVXXwWHmrZFZS2k1SV549t/ai/AQXRJDmJkOcT/YkUMtG+NNfGENuSzCZQExVMhHNEl0kYCcf2NHQ+dsP1dS3bdnccXlI5J8dUuuPUpjAbjmuPVznve6/3g3k5fW5zcbYnWhYFpZNOQk3+bOcjLZGWcl+Rw+yxmCiDWIJzB7VMdpec53IRgEIzIIAKPKoCBxAFCEQT8RHqlpxH+o5psrd9JOgwO6PaEKFiRA1OsvO+REFIjbrNoyk/e4GURUEcuUCE5w5vahjac46/gnE1pckBZaDCe+7VJQsnOgSJnIiqRwU6AqDaaIFHWBPVCAFQOVjNJpStzf3BEu/EnmFenudxCFNzTe7a7v+ZV1gTSoldcZdAnAgAQLI6zbIlCBEFQlOqUtdS57PaY0pcFFhUS1w/9caFBZNagm/s6t5Ghb4Ce4nLXKDyxlLHlSoRVFQlECIyTMnxzCguf2b7wZ33rp7intnUMwDkWFeyId/tX1K4alNrB4rlhVY/ASQEwipIFKxCVuIoW7MXAQFIbdMbitaPTJGV5Ehi8JbpK6c6pec+/9e6rqdkZi933ET47MH4SESWLHRpRAONEwVBRM1C4eYlc9tbAg/U/eXNlQ+tnHGNV6iqmXDDbxc9Wz+c+1Jn55KC+fuC0rom9elT7FCYiVkrirJSByFyAPLbvQ/u6X2twJurMqEvEru6am2Fe8IT9XdU+Mqm5cw4P/+SluDOoFIviolcS95FE17ulJ1OgVko5EqEIRCmzV7/h6ZI76WLz/nNssum+X2KBr8+cvSx5hMTXDlvVi/oViw2AcutxCvRYZUTgAIzzXg+yvwUY5wJVPjg+JbaEy9NLiqOp3hCTZa5JlY4yx/ZezdSmORaMNn9vffbNykwaJUok2OltqUpdBJURCKoSJqSNK6y87ymp1cvW/zA5r80Dl2qvLZ44sS2eKI5piWY+76qqQm0vdgtF9hEi4ASZRVWWOzNyhzLvCBCCAB82LJdJLZwHBmSkUSypuSid5veDcXlSyuv8Fsqnql/yGJWrRK1SagxKC1f3puCOCMKEitFt8DzrSSW1Kpnlt/zo0Ub/rjHITp2kUFi9oYTjhWTii4uLm6Pqw9UigoSQgABrASKLBkfCkD2knQiocUSVBKJhsiZzQyuXS17vlc294eTb9jcsMkjViImCUbahzuXlFxnss4eiKR8ZpEgj6k4ohCFQ0zlJUn14RsXHm4/vX3PSXuiIF5Eq/yuJxdOffikfCgEfhu4zdQtod9MFntJKSIlmX+iZV4QIgKBC0sXbDn6rjTRrQEqGukPjZzjmzGvaPFtb9+lkqTTLlrMGE2FL8iprp68ft9wymuhHIgoEK+ZSgQ4coWRkMxCMtv28+XfX//6vlOB4knFH18102ORNpzLVaQxjXMEmyg4slntZilJo6qp97/+YG1jrWCT8l35dy9dt//ksRcObtZEZjFbGdfMgvnyqZfcOH9tuyw5RKSII0nWHVW7Y1pfTBtIsmBSTSlsKKTcNN3z7+d7bn95753XzDlNXVGVVbpEv4Xkm8FjpnDGPmQ2yKQgjowSeuYDt2OwKybH2ge63jiwtSvYZ7e4CKE2q2P6hHOWn19zQfm03rjmlrA7oh4dkQdTPK6ihgAAFIEgp4gUMZFQr57mO6/Q3hllW3s1s0hNArGJkGMmE22kxEYFmsVKOovbHRw5JRQAIoloLBUv8hX8TZO/Y0+HI9Ls1sxfTwYEISAiV5jywqHHqidedm7h+YiYVsORA0D6NYz5QESGnBICQDhCOrNyQMYB4OtnCiXAR5cVX54mY3vUjCMhQAnhHCklcMaRcQ4NMpKkCRBChM6RNoFI0wtnwRmro7QaHK2rR4s4QohIhLEGoy0FIILwbb2kW35tyAljV6FjL4TMJaRxLTXS0dcZaPvV7nWbG5+NqMF1das+7fkEETSuwWhwISKmv/l0QAEAQwSA7R3h699s7Qql0jG8tq7j3p1dAKBxYPyv4ppxvmrziYe2dRAY/X0jHffpZre92vjAn1sA4EhXMJ7SAODKJw48tbP9iwbjYXyCAAEgkBx+v/WtAntxmbtyev4FHouPECJSEUaDi6TjiAChhKY/kg6lDfv6X/9k6IVjp9NfN1U1G0EAEOmXIcA4IsJHLSMv1rU/sLWtP5TgHMlYkKabCZrqFCEUS826b9fJgTAAWIBZaGZyawammACiwBzXTV/ls+emj3QFOjZ+8nh7oHVyTtW6Rfc8c/j5+v6jdpPr5gtWLSqfq3EuUlrfG2ntD9883/v7vb3/Mb/QLIk8Ied6pF1Ngxs+6Cj3mHY3D9f/4mKbxUQI/Hdd64o5vo9PBl472Ltkiu/Hj+9/eu2cuZV5P91Un2uXfBIQRV258SCo/Lr/2nP/ddO8Zkp4ZnZjM7Ca1ximUnDb66t/9Icr1ry6aiQ6cvtbPxmJhNYt+vnyqVf9evcT7za+f9f8Oyo8FWveufdUoE+gFAA27jlVM8H27DVVwcFIbcMQANQeG9rXHoollO0fdgyFkjctmMARCYGBYGLX0b7nVs3+SXXpY1tOzCh1Nw1Gn3ivhTP25J9PLKj0bv1s4PPuyK01ZRCO/Wx55eIZBa983HW0MwRjM3E8ZCCCOIdIhF85f4Xf6beZbG2nO453t3+w9neT8ssBYN2Wh6889+oF5XOn5FS+tP+DA10Npb6ieEp+a3/X4grPxm3NZlV+alfntbOKXKg5gCHjooO8fcd8AKoxBIA/7emQg7GXd7b0DYa7mwZO9EV/88/T179y5MkyR4mTLjmvmL/wqc9Mz5voI8nkRdMLivOcdtDsoyl/vL8OjTNJpwXRWFxcNu3SmqqaeRXzClwFwRAc7zs52khxNPX0AEAgER4cSjlFFwDUftaTCoZBUbfWd8/ON+073BWOp5yEYUpBxkRNSaaYxpFSAICXt7fMKbFvPdDVMxTNddFH/vfYLcummpm6/om9qxdPQgAtlSJciycVTKTSOQ4UhXA2nqF9QQYiKCWrPQOJG566021xBhPhX1710zULV//L7++tqaot9RX+26KVt/7xV9fG1zf0tVeXzqmeMptz/otX9l870//KnRcDQColWy977rG3jqiRWCQkKClvqi8AgCIlALDjcOeR+o7h2jU5HjsAPPLqoXse3fHkLfNu/6epDz6178c/qCQAsVAkEIgW+GySBa658+3/XPt9riiRSGL8Q4NxForp5/dQaHhX04GUqnLkSSW5dPqCKYXldZ99fKSzaVpJ5RUX1tS3N21v2F/iLbxmbo3ZZFI1bfOHx6tnlhbluzlHk0i37m+lBAhHl8NSnOf8+FjPiiXTRIECQH1z/6mB0JXVVRpDQiASS72zo3F5TdWjmz/76Oip/U/fyDm+t7fZ47QuPL/sYGPPzr3ty6or+4YiBbmOC6smZKD+xizAOPvmU/yrR9hXj6ThnPOxxoyxM9+GIgmYv+H1nY2McVUb7evrrzJuMrMWS1eAiEipkEwmbFYbjKVHTdNEUYTR6o5TQnGsbkwPW5IkVWOSKHzLv2H+qi8O4VjyQEP30jkVoigAgKoxgVJKCSJwRIGSdHmYkXI6A4I454wxRJQk6WTryZHAiNfjLZ5QzBiLxqKDQ4OA4Ha7NU0rLSmNRCKtbW2Tysu9Xm9zc7PL5XI4HPFEghJSWFgYjUY1TUsmUyUlxc3NLQ6H3WQyMcY0TXM4HLIsC4Lg8XgURWZKauB00Ov19PT2lZQU5+Xmqqr6xUoNAURBoDQDRUwGkrSiyMFgkBCSl5d/emjI58tpbGxsbT2pqVogGCgpLkkkk11dXclk0p/v/7T+03A43Nzc/MPLL9c0zWQybdnyrt+fDwQKCwu3b9/hcDji8ZjdXhOPxw4eOuj1eBjjkiQpqkIJiccTc+bMicZix483Oey2RCJhtVoL/Pmc8+GRkS827BG52+222+3jH12GtzuSqeTx48d9Pp9ABUIJAWIySYIgMsYQuT+/YGCwnxBKCPh8ObFYDBEjkYjFYrHZbE6n8/Tp06IoUCrYbDZZliORiNlsFgRBFMW2tjaL1ZqbkyOIosVslmVZ07R0p2az2eFwZHAUZ5IZQemLZGFH+O++hy/I1M1kfsOMc/5NN0fIl919+RoxvfT8+rPf/tkzzmZyDGdeOeOC/p9h/E9aB0OQDoYgHQxBOhiCdDAE6WAI0sEQpIMhSAdDkA6GIB0MQToYgnQwBOlgCNLBEKSDIUgHQ5AOhiAdDEE6GIJ0MATpYAjSwRCkgyFIB0OQDoYgHQxBOhiCdDAE6WAI0uH/ANM1VtRQQU4QAAAAAElFTkSuQmCC">
+<style>
+  :root {
+    --bg-deep: #0d3834;
+    --bg-card: #164c46;
+    --bg-card-2: #1c5c54;
+    --gold: #e8a33d;
+    --cream: #f2ede2;
+    --cream-dim: #c9c2b3;
+    --good: #4caf7d;
+    --moderate: #e8c547;
+    --unhealthy-sensitive: #e8863d;
+    --unhealthy: #d8524b;
+    --very-unhealthy: #9b5de0;
+    --line: rgba(242,237,226,0.12);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html, body {
+    height: 100%;
+    background: var(--bg-deep);
+    color: var(--cream);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    overscroll-behavior: none;
+  }
+
+  .display {
+    font-family: Georgia, "Times New Roman", serif;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+
+  #app {
+    max-width: 480px;
+    margin: 0 auto;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+  }
+
+  /* ---- Top bar ---- */
+  .topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 18px 20px 8px;
+  }
+  .topbar .brand {
+    font-family: Georgia, serif;
+    font-weight: 700;
+    font-size: 19px;
+    letter-spacing: 0.02em;
+  }
+  .topbar .brand span { color: var(--gold); }
+  .status-dot {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    color: var(--cream-dim);
+    padding: 5px 10px;
+    border-radius: 999px;
+    background: rgba(255,255,255,0.06);
+  }
+  .status-dot .dot {
+    width: 7px; height: 7px; border-radius: 50%;
+    background: var(--good);
+  }
+  .status-dot.offline .dot { background: var(--gold); }
+
+  /* ---- Offline banner ---- */
+  .offline-banner {
+    display: none;
+    margin: 6px 20px 0;
+    padding: 10px 14px;
+    background: rgba(232,163,61,0.14);
+    border: 1px solid rgba(232,163,61,0.35);
+    border-radius: 10px;
+    font-size: 13px;
+    color: var(--gold);
+  }
+  .offline-banner.show { display: block; }
+
+  /* ---- Hero ---- */
+  .hero {
+    position: relative;
+    padding: 22px 20px 10px;
+    overflow: hidden;
+  }
+  .mountains {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 130px;
+    opacity: 0.35;
+    pointer-events: none;
+  }
+  .hero-inner {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+    padding: 14px 0 22px;
+  }
+  .location-label {
+    font-size: 13px;
+    color: var(--cream-dim);
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    margin-bottom: 4px;
+  }
+  .location-name {
+    font-size: 17px;
+    font-weight: 600;
+    margin-bottom: 22px;
+  }
+  .aqi-ring-wrap {
+    position: relative;
+    width: 220px;
+    height: 220px;
+    margin: 0 auto;
+  }
+  .aqi-ring-wrap svg { transform: rotate(-90deg); width: 100%; height: 100%; }
+  .aqi-ring-bg { fill: none; stroke: rgba(255,255,255,0.08); stroke-width: 14; }
+  .aqi-ring-fg { fill: none; stroke-width: 14; stroke-linecap: round; transition: stroke-dashoffset 0.6s ease; }
+  .aqi-center {
+    position: absolute; inset: 0;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+  }
+  .aqi-number { font-family: Georgia, serif; font-weight: 700; font-size: 64px; line-height: 1; }
+  .aqi-unit { font-size: 12px; color: var(--cream-dim); margin-top: 4px; letter-spacing: 0.08em; }
+  .aqi-label {
+    margin-top: 16px;
+    font-size: 16px;
+    font-weight: 600;
+    padding: 6px 16px;
+    border-radius: 999px;
+  }
+  .updated-at {
+    margin-top: 14px;
+    font-size: 12px;
+    color: var(--cream-dim);
+  }
+
+  /* ---- Pollutant grid ---- */
+  .section-title {
+    padding: 22px 20px 10px;
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--cream-dim);
+  }
+  .pollutants {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    padding: 0 20px;
+  }
+  .pollutant-card {
+    background: var(--bg-card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 14px 10px;
+    text-align: center;
+  }
+  .pollutant-card .name {
+    font-size: 11px;
+    color: var(--cream-dim);
+    margin-bottom: 6px;
+    letter-spacing: 0.04em;
+  }
+  .pollutant-card .value {
+    font-family: Georgia, serif;
+    font-weight: 700;
+    font-size: 21px;
+  }
+  .pollutant-card .value .u { font-size: 10px; font-weight: 400; color: var(--cream-dim); }
+
+  /* ---- Advice card ---- */
+  .advice {
+    margin: 20px 20px 0;
+    background: var(--bg-card);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 16px 18px;
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+  }
+  .advice .icon { font-size: 22px; line-height: 1; margin-top: 2px; }
+  .advice .txt-title { font-weight: 600; font-size: 14px; margin-bottom: 3px; }
+  .advice .txt-body { font-size: 13px; color: var(--cream-dim); line-height: 1.4; }
+
+  /* ---- Zones ---- */
+  .zones {
+    padding: 0 20px;
+    margin-top: 6px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .zone-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: var(--bg-card);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 12px 16px;
+  }
+  .zone-row.active { border-color: var(--gold); background: var(--bg-card-2); }
+  .zone-row .zname { font-size: 14px; font-weight: 500; }
+  .zone-row .zval { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--cream-dim); }
+  .zone-row .zdot { width: 9px; height: 9px; border-radius: 50%; }
+
+  /* ---- Bottom nav ---- */
+  .bottom-nav {
+    margin-top: auto;
+    display: flex;
+    border-top: 1px solid var(--line);
+    background: rgba(13,56,50,0.9);
+    backdrop-filter: blur(6px);
+    padding: 10px 12px calc(10px + env(safe-area-inset-bottom));
+    gap: 4px;
+  }
+  .nav-item {
+    flex: 1;
+    display: flex; flex-direction: column; align-items: center; gap: 3px;
+    font-size: 10px;
+    color: var(--cream-dim);
+    padding: 6px 4px;
+    border-radius: 10px;
+    background: none; border: none;
+    font-family: inherit;
+  }
+  .nav-item .ic { font-size: 18px; }
+  .nav-item.active { color: var(--gold); }
+
+  .sim-controls {
+    padding: 16px 20px 4px;
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .sim-btn {
+    font-size: 11px;
+    padding: 7px 12px;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    background: rgba(255,255,255,0.04);
+    color: var(--cream-dim);
+    font-family: inherit;
+  }
+  .sim-btn.on { background: var(--gold); color: var(--bg-deep); border-color: var(--gold); font-weight: 600; }
+  .sim-note {
+    padding: 4px 20px 0;
+    font-size: 11px;
+    color: var(--cream-dim);
+    opacity: 0.7;
+  }
+
+  /* ---- Chart ---- */
+  .chart-card {
+    margin: 0 20px;
+    background: var(--bg-card);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 16px 14px 10px;
+  }
+  .chart-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 0 4px 8px;
+  }
+  .chart-head .ctitle { font-size: 13px; font-weight: 600; }
+  .chart-head .csub { font-size: 11px; color: var(--cream-dim); }
+  #trendChart { width: 100%; height: 120px; display: block; }
+  .chart-legend {
+    display: flex;
+    justify-content: space-between;
+    padding: 4px 4px 0;
+    font-size: 10px;
+    color: var(--cream-dim);
+  }
+
+  /* ---- Loading / error ---- */
+  .load-note {
+    text-align: center;
+    font-size: 12px;
+    color: var(--cream-dim);
+    padding: 6px 20px 0;
+  }
+  .load-note.err { color: var(--unhealthy-sensitive); }
+  .spin {
+    display: inline-block;
+    width: 10px; height: 10px;
+    border: 2px solid rgba(242,237,226,0.25);
+    border-top-color: var(--gold);
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+    margin-right: 6px;
+    vertical-align: middle;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  /* ---- Enstale PWA bouton ---- */
+  .install-banner {
+    display: none;
+    margin: 14px 20px 0;
+    padding: 14px 16px;
+    background: var(--bg-card-2);
+    border: 1px solid var(--gold);
+    border-radius: 14px;
+    align-items: center;
+    gap: 12px;
+  }
+  .install-banner.show { display: flex; }
+  .install-banner .itxt { flex: 1; }
+  .install-banner .ititle { font-size: 13px; font-weight: 600; margin-bottom: 2px; }
+  .install-banner .isub { font-size: 11px; color: var(--cream-dim); }
+  .install-banner button {
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 8px 14px;
+    border-radius: 999px;
+    border: none;
+    background: var(--gold);
+    color: var(--bg-deep);
+  }
+</style>
+</head>
+<body>
+<div id="app">
+
+  <div class="topbar">
+    <div class="brand"><img src="data:image/png;base64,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" alt="Éco Air Ayiti" style="height:28px;width:28px;object-fit:contain;border-radius:6px;vertical-align:middle;margin-right:8px;">Éco Air <span>Ayiti</span></div>
+    <div class="status-dot" id="statusDot"><div class="dot"></div><span id="statusText">Konekte</span></div>
+  </div>
+  <div style="display:flex; justify-content:flex-end; padding:0 20px 6px;">
+    <button id="langToggle" style="font-family:inherit; font-size:11px; font-weight:600; padding:5px 12px; border-radius:999px; border:1px solid var(--line); background:rgba(255,255,255,0.06); color:var(--cream-dim);">FR</button>
+  </div>
+
+  <div class="offline-banner" id="offlineBanner">
+    📡 <span id="offlineText">Ou san entènèt — n ap montre dènye done ki te anrejistre yo.</span>
+  </div>
+
+  <div class="install-banner" id="installBanner">
+    <div class="itxt">
+      <div class="ititle" id="installTitle">Enstale Éco Air Ayiti</div>
+      <div class="isub" id="installSub">Ajoute l sou ekran akèy ou pou aksè rapid</div>
+    </div>
+    <button id="installBtn">Enstale</button>
+  </div>
+
+  <div class="hero">
+    <svg class="mountains" viewBox="0 0 400 130" preserveAspectRatio="none">
+      <path d="M0,130 L0,90 L50,40 L90,70 L140,20 L190,65 L240,35 L290,80 L340,45 L400,90 L400,130 Z" fill="#e8a33d"/>
+    </svg>
+    <div class="hero-inner">
+      <div class="location-label" id="locationLabel">Zòn ou</div>
+      <div class="location-name" id="locationName">Pòtoprens, Ayiti</div>
+      <div class="aqi-ring-wrap">
+        <svg viewBox="0 0 220 220">
+          <circle class="aqi-ring-bg" cx="110" cy="110" r="95"></circle>
+          <circle class="aqi-ring-fg" id="aqiRing" cx="110" cy="110" r="95" stroke-dasharray="597" stroke-dashoffset="597"></circle>
+        </svg>
+        <div class="aqi-center">
+          <div class="aqi-number" id="aqiNumber">--</div>
+          <div class="aqi-unit" id="aqiUnitLabel">ENDIS AQI</div>
+        </div>
+      </div>
+      <div class="aqi-label" id="aqiLabel">Ap chaje...</div>
+      <div class="updated-at" id="updatedAt">—</div>
+    </div>
+  </div>
+
+  <div class="advice" id="adviceCard">
+    <div class="icon">🌿</div>
+    <div>
+      <div class="txt-title" id="adviceTitle">Lè a bon</div>
+      <div class="txt-body" id="adviceBody">Ou ka fè aktivite deyò san pwoblèm.</div>
+    </div>
+  </div>
+
+  <div class="section-title" id="pollutantsTitle">Polyan</div>
+  <div class="pollutants">
+    <div class="pollutant-card"><div class="name">PM2.5</div><div class="value" id="pm25">-- <span class="u">µg/m³</span></div></div>
+    <div class="pollutant-card"><div class="name">PM10</div><div class="value" id="pm10">-- <span class="u">µg/m³</span></div></div>
+    <div class="pollutant-card"><div class="name">O₃</div><div class="value" id="o3">-- <span class="u">ppb</span></div></div>
+  </div>
+
+  <div class="section-title" id="trendTitle">Tandans 24è</div>
+  <div class="chart-card">
+    <div class="chart-head">
+      <div class="ctitle">PM2.5 (µg/m³)</div>
+      <div class="csub" id="chartSub">—</div>
+    </div>
+    <canvas id="trendChart"></canvas>
+    <div class="chart-legend"><span id="chartStart">--:--</span><span id="chartEnd">--:--</span></div>
+  </div>
+  <div class="load-note" id="loadNote"></div>
+
+  <div class="section-title" id="otherZonesTitle">Lòt zòn</div>
+  <div class="zones" id="zonesList"></div>
+
+  <div class="section-title" id="dataSourceTitle">Sous done</div>
+  <div class="sim-note" id="dataSourceText">Done yo soti nan Open-Meteo (modèl kalite lè global, san bezwen kle API). Yo mizajou chak èdtan lè w konekte, epi anrejistre nan telefòn ou pou w ka wè yo san entènèt.</div>
+
+  <div class="bottom-nav">
+    <button class="nav-item active"><span class="ic">🏠</span><span id="navHome">Akèy</span></button>
+    <button class="nav-item"><span class="ic">🗺️</span><span id="navMap">Kat</span></button>
+    <button class="nav-item"><span class="ic">🔔</span><span id="navAlerts">Alèt</span></button>
+    <button class="nav-item"><span class="ic">⚙️</span><span id="navSettings">Anparamèt</span></button>
+  </div>
+
+</div>
+
+<script>
+(function(){
+  // ---- Zòn Ayiti yo, ak kòdone GPS pou chak (itilize pou rele API a) ----
+  const ZONE_DEFS = [
+    { name: { ht: "Pòtoprens", fr: "Port-au-Prince" }, lat: 18.5944, lon: -72.3074 },
+    { name: { ht: "Okap",      fr: "Cap-Haïtien" },     lat: 19.7592, lon: -72.2014 },
+    { name: { ht: "Petyonvil", fr: "Pétion-Ville" },    lat: 18.5125, lon: -72.2853 },
+    { name: { ht: "Leyogàn",   fr: "Léogâne" },         lat: 18.5119, lon: -72.6339 },
+  ];
+
+  const I18N = {
+    ht: {
+      cityLabel: "Ayiti",
+      zoneLabel: "Zòn ou",
+      statusOnline: "Konekte",
+      statusOffline: "San entènèt",
+      offlineText: "Ou san entènèt — n ap montre dènye done ki te anrejistre yo.",
+      installTitle: "Enstale Éco Air Ayiti",
+      installSub: "Ajoute l sou ekran akèy ou pou aksè rapid",
+      installBtn: "Enstale",
+      aqiUnit: "ENDIS AQI",
+      loading: "Ap chaje...",
+      pollutantsTitle: "Polyan",
+      trendTitle: "Tandans 24è",
+      otherZonesTitle: "Lòt zòn",
+      dataSourceTitle: "Sous done",
+      dataSourceText: "Done yo soti nan Open-Meteo (modèl kalite lè global, san bezwen kle API). Yo mizajou chak èdtan lè w konekte, epi anrejistre nan telefòn ou pou w ka wè yo san entènèt.",
+      navHome: "Akèy", navMap: "Kat", navAlerts: "Alèt", navSettings: "Anparamèt",
+      updatedPrefix: "Mizajou: ",
+      lastKnownPrefix: "Dènye done: ",
+      offlineSuffix: " (san entènèt)",
+      fetching: "Ap chèche done pou 4 zòn yo...",
+      fetchError: "Pa t ka jwenn done fre — n ap montre dènye done ki anrejistre yo.",
+      noDataOffline: "San entènèt e poko gen done anrejistre — konekte yon fwa pou chaje premye done yo.",
+      langBtn: "FR",
+      levels: {
+        good:      { label:"Bon",                       title:"Lè a bon",     body:"Ou ka fè aktivite deyò san pwoblèm.",                                     icon:"🌿" },
+        moderate:  { label:"Modere",                     title:"Akseptab",     body:"Moun ki gen sansiblite respiratwa dwe fè atansyon si yo ap fè egzèsis deyò.", icon:"🙂" },
+        sensitive: { label:"Move pou moun sansib",       title:"Fè atansyon",  body:"Timoun, granmoun aje ak moun ki gen opresyon dwe limite aktivite deyò.",  icon:"⚠️" },
+        unhealthy: { label:"Move",                       title:"Evite deyò",   body:"Tout moun dwe limite aktivite fizik deyò. Sèvi ak mask si posib.",       icon:"🚫" },
+        veryUnhealthy: { label:"Danjere",                title:"Rete anndan",  body:"Rete anndan, fèmen fenèt yo, evite tout aktivite deyò.",                  icon:"☠️" }
+      }
+    },
+    fr: {
+      cityLabel: "Haïti",
+      zoneLabel: "Votre zone",
+      statusOnline: "Connecté",
+      statusOffline: "Hors ligne",
+      offlineText: "Vous êtes hors ligne — affichage des dernières données enregistrées.",
+      installTitle: "Installer Éco Air Ayiti",
+      installSub: "Ajoutez l'app à l'écran d'accueil pour un accès rapide",
+      installBtn: "Installer",
+      aqiUnit: "INDICE AQI",
+      loading: "Chargement...",
+      pollutantsTitle: "Polluants",
+      trendTitle: "Tendance 24h",
+      otherZonesTitle: "Autres zones",
+      dataSourceTitle: "Source des données",
+      dataSourceText: "Les données proviennent d'Open-Meteo (modèle mondial de qualité de l'air, sans clé API). Elles sont mises à jour chaque heure lorsque vous êtes connecté, puis enregistrées sur votre téléphone pour un accès hors ligne.",
+      navHome: "Accueil", navMap: "Carte", navAlerts: "Alertes", navSettings: "Réglages",
+      updatedPrefix: "Mis à jour : ",
+      lastKnownPrefix: "Dernières données : ",
+      offlineSuffix: " (hors ligne)",
+      fetching: "Recherche des données pour 4 zones...",
+      fetchError: "Impossible d'obtenir des données récentes — affichage des dernières données enregistrées.",
+      noDataOffline: "Hors ligne et aucune donnée enregistrée pour l'instant — connectez-vous une fois pour charger les premières données.",
+      langBtn: "HT",
+      levels: {
+        good:      { label:"Bon",                                title:"L'air est bon",      body:"Vous pouvez pratiquer des activités extérieures sans problème.",                          icon:"🌿" },
+        moderate:  { label:"Modéré",                              title:"Acceptable",          body:"Les personnes sensibles sur le plan respiratoire doivent être prudentes lors d'exercices extérieurs.", icon:"🙂" },
+        sensitive: { label:"Mauvais pour personnes sensibles",    title:"Soyez prudent",       body:"Enfants, personnes âgées et asthmatiques doivent limiter les activités extérieures.",     icon:"⚠️" },
+        unhealthy: { label:"Mauvais",                             title:"Évitez l'extérieur",  body:"Tout le monde doit limiter l'activité physique en extérieur. Portez un masque si possible.", icon:"🚫" },
+        veryUnhealthy: { label:"Dangereux",                       title:"Restez à l'intérieur", body:"Restez à l'intérieur, fermez les fenêtres, évitez toute activité extérieure.",            icon:"☠️" }
+      }
+    }
+  };
+
+  const LANG_KEY = 'ecoair_lang';
+  let lang = localStorage.getItem(LANG_KEY) || 'ht';
+  function t() { return I18N[lang]; }
+
+  const CACHE_KEY = 'ecoair_cache_v1';
+  const CACHE_MAX_AGE_MS = 6 * 60 * 60 * 1000; // 6 èdtan
+
+  let zones = ZONE_DEFS.map(z => ({ ...z, aqi: null, pm25: null, pm10: null, o3: null, hourly: null }));
+  let activeIndex = 0;
+  let isOffline = !navigator.onLine;
+  let lastSyncTime = null;
+
+  function levelInfo(aqi) {
+    const L = t().levels;
+    if (aqi <= 50) return { key:"good", ...L.good, color:"var(--good)", advice: L.good };
+    if (aqi <= 100) return { key:"moderate", ...L.moderate, color:"var(--moderate)", advice: L.moderate };
+    if (aqi <= 150) return { key:"sensitive", ...L.sensitive, color:"var(--unhealthy-sensitive)", advice: L.sensitive };
+    if (aqi <= 200) return { key:"unhealthy", ...L.unhealthy, color:"var(--unhealthy)", advice: L.unhealthy };
+    return { key:"very-unhealthy", ...L.veryUnhealthy, color:"var(--very-unhealthy)", advice: L.veryUnhealthy };
+  }
+
+  function formatTime(d) {
+    if (!d) return '—';
+    return d.toLocaleTimeString('fr-FR', {hour:'2-digit', minute:'2-digit'});
+  }
+  function formatHour(iso) {
+    const d = new Date(iso);
+    return d.getHours().toString().padStart(2,'0') + 'h';
+  }
+
+  // ---- Anrejistreman lokal (mache san entènèt) ----
+  function saveCache() {
+    try {
+      localStorage.setItem(CACHE_KEY, JSON.stringify({ zones, savedAt: new Date().toISOString() }));
+    } catch(e) { /* stockaj plen oswa pa disponib — ap kontinye san anrejistre */ }
+  }
+  function loadCache() {
+    try {
+      const raw = localStorage.getItem(CACHE_KEY);
+      if (!raw) return false;
+      const parsed = JSON.parse(raw);
+      zones = parsed.zones;
+      lastSyncTime = new Date(parsed.savedAt);
+      return true;
+    } catch(e) { return false; }
+  }
+
+  // ---- Grafik (canvas senp, san lib ekstèn — pou l mache san entènèt) ----
+  function drawChart(hourly) {
+    const canvas = document.getElementById('trendChart');
+    const dpr = window.devicePixelRatio || 1;
+    const rect = canvas.getBoundingClientRect();
+    canvas.width = rect.width * dpr;
+    canvas.height = rect.height * dpr;
+    const ctx = canvas.getContext('2d');
+    ctx.scale(dpr, dpr);
+    const w = rect.width, h = rect.height;
+    ctx.clearRect(0, 0, w, h);
+
+    if (!hourly || !hourly.pm25 || hourly.pm25.length === 0) return;
+
+    const vals = hourly.pm25;
+    const max = Math.max(...vals, 10) * 1.15;
+    const min = 0;
+    const padX = 4, padY = 10;
+    const stepX = (w - padX * 2) / (vals.length - 1);
+
+    // liy gid
+    ctx.strokeStyle = 'rgba(242,237,226,0.08)';
+    ctx.lineWidth = 1;
+    for (let g = 0; g < 3; g++) {
+      const y = padY + (h - padY * 2) * (g / 2);
+      ctx.beginPath(); ctx.moveTo(padX, y); ctx.lineTo(w - padX, y); ctx.stroke();
+    }
+
+    // liy tandans
+    ctx.beginPath();
+    vals.forEach((v, i) => {
+      const x = padX + i * stepX;
+      const y = padY + (h - padY * 2) * (1 - (v - min) / (max - min));
+      if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+    });
+    ctx.strokeStyle = '#e8a33d';
+    ctx.lineWidth = 2.5;
+    ctx.lineJoin = 'round';
+    ctx.stroke();
+
+    // ranpli anba liy lan
+    ctx.lineTo(padX + (vals.length - 1) * stepX, h - padY);
+    ctx.lineTo(padX, h - padY);
+    ctx.closePath();
+    ctx.fillStyle = 'rgba(232,163,61,0.12)';
+    ctx.fill();
+
+    document.getElementById('chartStart').textContent = formatHour(hourly.time[0]);
+    document.getElementById('chartEnd').textContent = formatHour(hourly.time[hourly.time.length - 1]);
+  }
+
+  function applyStaticText() {
+    const L = t();
+    document.getElementById('statusText').textContent = isOffline ? L.statusOffline : L.statusOnline;
+    document.getElementById('offlineText').textContent = L.offlineText;
+    document.getElementById('installTitle').textContent = L.installTitle;
+    document.getElementById('installSub').textContent = L.installSub;
+    document.getElementById('installBtn').textContent = L.installBtn;
+    document.getElementById('locationLabel').textContent = L.zoneLabel;
+    document.getElementById('aqiUnitLabel').textContent = L.aqiUnit;
+    document.getElementById('pollutantsTitle').textContent = L.pollutantsTitle;
+    document.getElementById('trendTitle').textContent = L.trendTitle;
+    document.getElementById('otherZonesTitle').textContent = L.otherZonesTitle;
+    document.getElementById('dataSourceTitle').textContent = L.dataSourceTitle;
+    document.getElementById('dataSourceText').textContent = L.dataSourceText;
+    document.getElementById('navHome').textContent = L.navHome;
+    document.getElementById('navMap').textContent = L.navMap;
+    document.getElementById('navAlerts').textContent = L.navAlerts;
+    document.getElementById('navSettings').textContent = L.navSettings;
+    document.getElementById('langToggle').textContent = L.langBtn;
+    document.documentElement.lang = lang;
+  }
+
+  function render() {
+    const z = zones[activeIndex];
+    const L = t();
+    const hasData = z.aqi !== null && z.aqi !== undefined;
+    const info = hasData ? levelInfo(z.aqi) : null;
+
+    document.getElementById('locationName').textContent = z.name[lang] + ", " + L.cityLabel;
+    document.getElementById('aqiNumber').textContent = hasData ? z.aqi : '--';
+    document.getElementById('pm25').innerHTML = (hasData ? z.pm25 : '--') + ' <span class="u">µg/m³</span>';
+    document.getElementById('pm10').innerHTML = (hasData ? z.pm10 : '--') + ' <span class="u">µg/m³</span>';
+    document.getElementById('o3').innerHTML = (hasData ? z.o3 : '--') + ' <span class="u">ppb</span>';
+
+    const label = document.getElementById('aqiLabel');
+    const ring = document.getElementById('aqiRing');
+    if (hasData) {
+      label.textContent = info.label;
+      label.style.background = info.color;
+      label.style.color = (info.key === 'moderate') ? '#1c1c1c' : '#0d3834';
+      const circumference = 597;
+      const pct = Math.min(z.aqi / 200, 1);
+      ring.style.stroke = info.color;
+      ring.style.strokeDashoffset = circumference - (circumference * pct);
+      document.getElementById('adviceTitle').textContent = info.advice.title;
+      document.getElementById('adviceBody').textContent = info.advice.body;
+      document.querySelector('.advice .icon').textContent = info.advice.icon;
+    } else {
+      label.textContent = L.loading;
+      label.style.background = 'rgba(255,255,255,0.08)';
+      ring.style.strokeDashoffset = 597;
+    }
+
+    document.getElementById('updatedAt').textContent = isOffline
+      ? L.lastKnownPrefix + formatTime(lastSyncTime) + L.offlineSuffix
+      : (lastSyncTime ? L.updatedPrefix + formatTime(lastSyncTime) : L.loading);
+
+    document.getElementById('chartSub').textContent = z.name[lang];
+    drawChart(z.hourly);
+
+    const zonesList = document.getElementById('zonesList');
+    zonesList.innerHTML = '';
+    zones.forEach((zone, i) => {
+      const zHasData = zone.aqi !== null && zone.aqi !== undefined;
+      const zi = zHasData ? levelInfo(zone.aqi) : null;
+      const row = document.createElement('div');
+      row.className = 'zone-row' + (i === activeIndex ? ' active' : '');
+      row.innerHTML = `
+        <div class="zname">${zone.name[lang]}</div>
+        <div class="zval">${zHasData ? `<div class="zdot" style="background:${zi.color}"></div>${zone.aqi} · ${zi.label}` : '—'}</div>
+      `;
+      row.addEventListener('click', () => { activeIndex = i; render(); });
+      zonesList.appendChild(row);
+    });
+  }
+
+  function updateStatusUI() {
+    const dot = document.getElementById('statusDot');
+    const banner = document.getElementById('offlineBanner');
+    if (isOffline) {
+      dot.classList.add('offline');
+      banner.classList.add('show');
+    } else {
+      dot.classList.remove('offline');
+      banner.classList.remove('show');
+    }
+    applyStaticText();
+  }
+
+  document.getElementById('langToggle').addEventListener('click', () => {
+    lang = (lang === 'ht') ? 'fr' : 'ht';
+    localStorage.setItem(LANG_KEY, lang);
+    applyStaticText();
+    render();
+  });
+
+  // ---- Rele API Open-Meteo (gratis, san kle) pou chak zòn ----
+  async function fetchZone(z) {
+    const params = new URLSearchParams({
+      latitude: z.lat,
+      longitude: z.lon,
+      current: 'pm2_5,pm10,ozone,us_aqi',
+      hourly: 'pm2_5',
+      forecast_days: '2',
+      timezone: 'auto'
+    });
+    const url = 'https://air-quality-api.open-meteo.com/v1/air-quality?' + params.toString();
+    const res = await fetch(url);
+    if (!res.ok) throw new Error('API pa reponn: ' + res.status);
+    const data = await res.json();
+
+    const c = data.current || {};
+    z.aqi = c.us_aqi != null ? Math.round(c.us_aqi) : null;
+    z.pm25 = c.pm2_5 != null ? c.pm2_5.toFixed(1) : null;
+    z.pm10 = c.pm10 != null ? c.pm10.toFixed(1) : null;
+    z.o3 = c.ozone != null ? Math.round(c.ozone) : null;
+
+    // dènye 24 valè pou grafik la
+    if (data.hourly && data.hourly.pm2_5) {
+      const last24 = data.hourly.pm2_5.slice(0, 24);
+      const times = data.hourly.time.slice(0, 24);
+      z.hourly = { pm25: last24, time: times };
+    }
+    return z;
+  }
+
+  async function fetchAll() {
+    const note = document.getElementById('loadNote');
+    note.className = 'load-note';
+    note.innerHTML = '<span class="spin"></span>' + t().fetching;
+
+    try {
+      await Promise.all(zones.map(fetchZone));
+      lastSyncTime = new Date();
+      isOffline = false;
+      saveCache();
+      note.textContent = '';
+      updateStatusUI();
+      render();
+    } catch (err) {
+      isOffline = true;
+      updateStatusUI();
+      note.className = 'load-note err';
+      note.textContent = t().fetchError;
+      render();
+    }
+  }
+
+  // ---- Demaraj: montre cache a imedyatman (rapid), epi eseye rafrechi si gen entènèt ----
+  const hadCache = loadCache();
+  applyStaticText();
+  updateStatusUI();
+  render();
+
+  if (navigator.onLine) {
+    fetchAll();
+  } else if (!hadCache) {
+    document.getElementById('loadNote').className = 'load-note err';
+    document.getElementById('loadNote').textContent = t().noDataOffline;
+  }
+
+  window.addEventListener('online', () => { isOffline = false; updateStatusUI(); fetchAll(); });
+  window.addEventListener('offline', () => { isOffline = true; updateStatusUI(); render(); });
+
+  // Rafrechi otomatikman chak 30 minit si gen entènèt
+  setInterval(() => { if (navigator.onLine) fetchAll(); }, 30 * 60 * 1000);
+
+  // ---- Enstale kòm PWA (Add to Home Screen) ----
+  let deferredPrompt = null;
+  window.addEventListener('beforeinstallprompt', (e) => {
+    e.preventDefault();
+    deferredPrompt = e;
+    document.getElementById('installBanner').classList.add('show');
+  });
+  document.getElementById('installBtn').addEventListener('click', async () => {
+    if (!deferredPrompt) return;
+    deferredPrompt.prompt();
+    await deferredPrompt.userChoice;
+    deferredPrompt = null;
+    document.getElementById('installBanner').classList.remove('show');
+  });
+  window.addEventListener('appinstalled', () => {
+    document.getElementById('installBanner').classList.remove('show');
+  });
+
+  // ---- Rejistre service worker (pou mòd san entènèt ak enstalasyon) ----
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('./sw.js').catch(() => {
+        // Si sa echwe (pa egzanp lè fichye a louvri dirèkteman san sèvè), app la kontinye mache kanmenm
+      });
+    });
+  }
+})();
+</script>
+</body>
+</html>
